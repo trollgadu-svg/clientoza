@@ -1,0 +1,68 @@
+.portfolio-page .container {
+  width: min(calc(100% - clamp(24px, 2.5vw, 48px)), 1760px);
+  max-width: none;
+}
+
+.portfolio-page .section-header {
+  gap: clamp(20px, 3vw, 44px);
+}
+
+.portfolio-page .project-grid {
+  gap: clamp(12px, 1.4vw, 20px);
+}
+
+.portfolio-page .portfolio-category-grid,
+.portfolio-page .highlight-grid {
+  gap: clamp(12px, 1.2vw, 18px);
+}
+
+.portfolio-page .project-card-body {
+  padding: 21px;
+}
+
+.portfolio-page .portfolio-category-card {
+  padding: 24px;
+}
+
+.portfolio-page .project-story-grid {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.portfolio-page .project-detail-image {
+  border-width: 4px;
+}
+
+.portfolio-page .portfolio-study-canvas {
+  width: 96%;
+  height: 90%;
+}
+
+.portfolio-page .portfolio-study--detail .portfolio-study-canvas {
+  width: 98%;
+  height: 94%;
+}
+
+@media (max-width: 700px) {
+  .portfolio-page .container {
+    width: calc(100% - 24px);
+  }
+
+  .portfolio-page .project-story-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .portfolio-page .project-card-body {
+    padding: 18px;
+  }
+
+  .portfolio-page .project-detail-image {
+    border-width: 2px;
+  }
+
+  .portfolio-page .portfolio-study--detail .portfolio-study-canvas {
+    width: 96%;
+    height: 90%;
+  }
+}

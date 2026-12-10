@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { contact } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Privacy Policy", description: "How Clientoza Digital handles website enquiries, contact details and optional analytics.", alternates: { canonical: "/privacy/" } };
+
+export default function PrivacyPage() {
+  const provider = contact.web3FormsAccessKey ? "Web3Forms" : "FormSubmit";
+  return <main id="main"><section className="page-hero legal-hero"><div className="container"><span className="section-kicker">WEBSITE INFORMATION</span><h1>Privacy Policy<span className="page-hero-dot">.</span></h1><p>How information you share through this website is used.</p></div></section><div className="container legal-content">
+    <p>This policy describes the Clientoza Digital website at <a href={contact.websiteUrl}>{contact.websiteUrl.replace(/^https?:\/\//, "")}</a>. For privacy questions, email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+    <section><h2>Information you choose to send</h2><p>The enquiry form asks for your name, business email, phone or WhatsApp number, the service you need and a project description. Company name, website URL and budget are optional. The form also records that you consented to being contacted about your enquiry. If you contact us by email or WhatsApp, we receive the details you send through those channels.</p><p>We use this information to read and respond to your enquiry, discuss a possible project and keep a record of the conversation. Please do not send sensitive personal information through the general enquiry form.</p></section>
+    <section><h2>Third-party form delivery</h2><p>Enquiries are submitted to {provider}, which processes the form data and sends a notification to our business email. The form may use a honeypot and a CAPTCHA or other provider spam checks. If Web3Forms is configured, its hCaptcha integration may load on pages with the form.</p><p>You can contact us directly at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p></section>
+    <section><h2>Optional analytics and external content</h2><p>{contact.gaMeasurementId ? "Google Analytics 4 loads only if you choose to allow analytics in the site notice. It helps us understand visits and actions such as completed enquiries, contact clicks and consultation links. We do not send your form contents, email or phone number to Analytics." : "Google Analytics is not active because no measurement ID is configured. If we add it later, it will load only after you choose to allow analytics."} The site also requests fonts from Google Fonts. WhatsApp, social profiles and external project websites have their own privacy practices.</p></section>
+    <section><h2>Storage and access</h2><p>Enquiry messages arrive in our business email inbox. We keep correspondence while it is useful for the enquiry, a resulting business relationship or applicable record needs. Access is limited to people handling Clientoza enquiries. We do not sell your enquiry information.</p></section>
+    <section><h2>Your choices</h2><p>You can ask about, correct or request deletion of information you sent by emailing <a href={`mailto:${contact.email}`}>{contact.email}</a>. Some correspondence may need to be retained for an ongoing business matter or applicable obligations. If analytics is enabled, you can change your choice through the Analytics settings link in the footer.</p></section>
+    <section><h2>Updates</h2><p>We may update this page when the website, form provider or analytics setup changes. The current version will be available here.</p></section><p>Read our <Link href="/cookies">Cookie Policy</Link> for more about browser storage.</p>
+  </div></main>;
+}
