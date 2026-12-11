@@ -18,9 +18,11 @@ The following files in `public/portfolio/` are browser captures of the live publ
 
 The user supplied the project URLs. `fve63.com` did not resolve, so the existing Five63 project uses `five63.com`, matching the site's visible name and the earlier supplied project name. Browser captures represent only the public page shown, not any private product screen or business result. LoveVerse's transient privacy overlays were removed from the browser capture.
 
-## Illustrative interface studies
+## UI previews and product concepts
 
-The remaining 12 entries do not have supplied public URLs or approved screenshot files. They render project-specific, code-native interface studies or scope diagrams in `components/portfolio-studies.tsx` and `components/portfolio-studies.css`. The screens include navigation, product cards, forms, tables, and mobile app views as appropriate to each project. They use the known project scope for labels and do not portray an actual released interface. The e-commerce entry is a representative capability, not a named client project. The Lumo Mobile study follows the interface references shared by the project owner in chat; the original screenshot files are not yet in the repository.
+Twelve entries do not have supplied public URLs or approved screenshot files. They render project-specific, code-native UI previews or scope diagrams in `components/portfolio-studies.tsx` and `components/portfolio-studies.css`. The screens include navigation, product cards, forms, tables, and mobile app views as appropriate to each project. They use the known project scope for labels and do not portray an actual released interface. The e-commerce entry is a representative capability, not a named client project. The Lumo Mobile preview follows the interface references shared by the project owner in chat; the original screenshot files are not yet in the repository.
+
+Six additional entries are original product concepts: Delivery App, Appointment Booking App, Personal Finance App, Online Learning Platform, Job Board Platform, and Analytics Dashboard. Their code-native screens are in `components/portfolio-concepts.tsx` and `components/portfolio-concepts.css`. All names, listings, metrics, orders and other data inside those screens are sample content. These are design examples, not completed client projects or released applications.
 
 The e-commerce sample storefront uses three real furniture photographs in `public/portfolio/study-assets/`. They are stock photos inside a clearly labelled sample UI, not project screenshots or client products:
 

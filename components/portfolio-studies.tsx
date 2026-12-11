@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { ArrowRight, Bell, CalendarDays, ChevronRight, CircleCheck, CreditCard, FileText, Mail, Menu, MessageCircle, MoreHorizontal, Play, Plus, Search, ShoppingBag, SlidersHorizontal, Users, Video } from "lucide-react";
 import type { Project } from "@/lib/portfolio";
+import { PortfolioConcept } from "@/components/portfolio-concepts";
 
 function Storefront() {
   const products = [
@@ -9,7 +10,7 @@ function Storefront() {
     { name: "Form vase", category: "Home accents", price: "₹1,490", src: "/portfolio/study-assets/vase.jpg" },
     { name: "Lounge chair", category: "Seating", price: "₹12,900", src: "/portfolio/study-assets/chair.jpg" },
   ];
-  return <div className="study-store"><div className="study-store-promo">Explore considered furniture for contemporary living</div><div className="study-store-nav"><strong>FORM &amp; HOME<span>.</span></strong><nav>Shop <span>Collections</span> <span>Our story</span></nav><div><Search/><ShoppingBag/></div></div><div className="study-store-hero"><div><small>CONSIDERED LIVING</small><h3>Objects for the way you live.</h3><p>Browse a curated home collection.</p><b>Explore collection <ArrowRight/></b></div><div className="study-store-hero-photo"><Image src="/portfolio/study-assets/sofa.jpg" alt="Real furniture photograph used in a sample store design" width={600} height={400}/></div></div><div className="study-store-products"><div className="study-store-products-head"><strong>Featured pieces</strong><span>View all <ArrowRight/></span></div><div className="study-store-product-grid">{products.map(p=><div className="study-store-product" key={p.name}><Image src={p.src} alt={`${p.name} stock photograph in an illustrative storefront`} width={300} height={200}/><div><small>{p.category}</small><strong>{p.name}</strong><span>{p.price}</span></div></div>)}</div></div></div>;
+  return <div className="study-store"><div className="study-store-promo">Explore considered furniture for contemporary living</div><div className="study-store-nav"><strong>FORM &amp; HOME<span>.</span></strong><nav>Shop <span>Collections</span> <span>Our story</span></nav><div><Search/><ShoppingBag/></div></div><div className="study-store-hero"><div><small>CONSIDERED LIVING</small><h3>Objects for the way you live.</h3><p>Browse a curated home collection.</p><b>Explore collection <ArrowRight/></b></div><div className="study-store-hero-photo"><Image src="/portfolio/study-assets/sofa.jpg" alt="Real furniture photograph used in a sample store design" width={600} height={400}/></div></div><div className="study-store-products"><div className="study-store-products-head"><strong>Featured pieces</strong><span>View all <ArrowRight/></span></div><div className="study-store-product-grid">{products.map(p=><div className="study-store-product" key={p.name}><Image src={p.src} alt={`${p.name} stock photograph in a sample storefront`} width={300} height={200}/><div><small>{p.category}</small><strong>{p.name}</strong><span>{p.price}</span></div></div>)}</div></div></div>;
 }
 
 function ResumeEditor() {
@@ -35,7 +36,7 @@ function CrmWorkspace() {
 }
 
 function MailFlowWorkspace() {
-  return <div className="study-workspace study-mailflow"><aside><strong>MailFlow</strong><small>DESKTOP WORKSPACE</small><div className="is-active"><Mail/> <span>Workflows</span></div><div><FileText/> <span>Templates</span></div><div><Bell/> <span>Activity</span></div><div><Users/> <span>Contacts</span></div></aside><main><header><div><small>EMAIL AUTOMATION / INTERFACE STUDY</small><h3>Build a workflow</h3></div><b><Plus/> New workflow</b></header><div className="study-mailflow-stage"><div className="study-mailflow-steps"><div><small>01 · TRIGGER</small><strong>When a new email arrives</strong><span>Choose a connected account and conditions.</span></div><i/><div><small>02 · ACTION</small><strong>Prepare a response</strong><span>Use a template with the right context.</span></div><i/><div><small>03 · REVIEW</small><strong>Check before sending</strong><span>Keep a person in control of the final step.</span></div></div><aside><strong>Workflow details</strong><span>Name</span><b>New enquiry response</b><span>Account</span><b>Connect an account</b><span>Status</span><b>Draft</b></aside></div></main></div>;
+  return <div className="study-workspace study-mailflow"><aside><strong>MailFlow</strong><small>DESKTOP WORKSPACE</small><div className="is-active"><Mail/> <span>Workflows</span></div><div><FileText/> <span>Templates</span></div><div><Bell/> <span>Activity</span></div><div><Users/> <span>Contacts</span></div></aside><main><header><div><small>EMAIL AUTOMATION / UI PREVIEW</small><h3>Build a workflow</h3></div><b><Plus/> New workflow</b></header><div className="study-mailflow-stage"><div className="study-mailflow-steps"><div><small>01 · TRIGGER</small><strong>When a new email arrives</strong><span>Choose a connected account and conditions.</span></div><i/><div><small>02 · ACTION</small><strong>Prepare a response</strong><span>Use a template with the right context.</span></div><i/><div><small>03 · REVIEW</small><strong>Check before sending</strong><span>Keep a person in control of the final step.</span></div></div><aside><strong>Workflow details</strong><span>Name</span><b>New enquiry response</b><span>Account</span><b>Connect an account</b><span>Status</span><b>Draft</b></aside></div></main></div>;
 }
 
 function Phone({ children, title, dark = false }: { children: ReactNode; title: string; dark?: boolean }) {
@@ -44,7 +45,7 @@ function Phone({ children, title, dark = false }: { children: ReactNode; title: 
 
 function LumoMobile() {
   return <div className="study-lumo-scene">
-    <div className="study-lumo-copy"><small>LUMOMEET / MOBILE INTERFACE</small><h3>Meet from anywhere.</h3><p>Home, meetings and contacts shown as an interface study based on the screens shared by the project owner.</p><div><span>Video calls</span><span>Scheduling</span><span>Contacts</span></div></div>
+    <div className="study-lumo-copy"><small>LUMOMEET / MOBILE INTERFACE</small><h3>Meet from anywhere.</h3><p>Home, meetings and contacts shown in a UI preview based on screens shared by the project owner.</p><div><span>Video calls</span><span>Scheduling</span><span>Contacts</span></div></div>
     <div className="study-lumo-phones">
       <div className="study-lumo-phone"><div className="study-lumo-status">10:23 <span>▴ ▣ 82%</span></div><div className="study-lumo-brand"><Video/> <b>LumoMeet</b></div><h4>Hi Sairam,</h4><p>Start or join a meeting in seconds</p><div className="study-lumo-actions"><div className="active"><Video/><strong>New Meeting</strong></div><div><Users/><strong>Join Meeting</strong></div><div><CalendarDays/><strong>Schedule</strong></div><div><Play/><strong>Share Screen</strong></div></div><h5>Recent Meetings</h5><div className="study-lumo-meeting"><span>◉</span><div><b>Team Sync</b><small>Today, 10:00 AM · 30 min</small></div></div><div className="study-lumo-meeting"><span>◉</span><div><b>Project Review</b><small>Today, 4:00 PM · 45 min</small></div></div><div className="study-lumo-bottom"><span>⌂</span><span>▦</span><span>♙</span><span>⚙</span></div></div>
       <div className="study-lumo-phone study-lumo-phone-second"><div className="study-lumo-status">10:23 <span>▴ ▣ 82%</span></div><div className="study-lumo-brand"><Video/> <b>LumoMeet</b></div><h4>Meetings</h4><p>Manage upcoming and past meetings</p><div className="study-lumo-tabs"><b>Upcoming</b><span>Past</span><span>Recordings</span></div><div className="study-lumo-meeting"><span>▦</span><div><b>Team Sync</b><small>Today, 10:00 AM · 30 min</small><small>Meeting ID: 764 382 910</small></div></div><div className="study-lumo-meeting"><span>▦</span><div><b>Project Review</b><small>Today, 4:00 PM · 45 min</small><small>Meeting ID: 891 234 556</small></div></div><div className="study-lumo-schedule">+ Schedule Meeting</div><div className="study-lumo-bottom"><span>⌂</span><span>▦</span><span>♙</span><span>⚙</span></div></div>
@@ -67,7 +68,7 @@ function TechnicalDiagram({ type }: { type: "lumo" | "wynn" }) {
 }
 
 export function PortfolioStudy({ project, detail }: { project: Project; detail: boolean }) {
-  const visual = (() => {
+  const visual = project.conceptOnly ? <PortfolioConcept slug={project.slug}/> : (() => {
     switch (project.slug) {
       case "ecommerce-websites": return <Storefront/>;
       case "resumecraft": return <ResumeEditor/>;
@@ -84,5 +85,8 @@ export function PortfolioStudy({ project, detail }: { project: Project; detail: 
       default: return <div className="study-unavailable"><Menu/><strong>{project.name}</strong><span>Visual study pending verified project material</span></div>;
     }
   })();
-  return <div className={`portfolio-study portfolio-study--${project.slug}${detail ? " portfolio-study--detail" : ""}`} aria-label={`${project.name}: ${["wynn-palace", "lumo-backend"].includes(project.slug) ? "scope diagram" : "illustrative interface study"}, not a released product screenshot`}><span className="portfolio-study-label">{["wynn-palace", "lumo-backend"].includes(project.slug) ? "Scope diagram" : "Illustrative interface study"}</span><div className="portfolio-study-canvas">{visual}</div></div>;
+  const technical = ["wynn-palace", "lumo-backend"].includes(project.slug);
+  const label = technical ? "Scope diagram" : project.conceptOnly ? "Product concept" : "UI preview";
+  const description = technical ? "scope diagram based on supplied project details" : project.conceptOnly ? "original product concept with sample content, not a released client product" : "UI preview based on supplied project scope, not a released product screenshot";
+  return <div className={`portfolio-study portfolio-study--${project.slug}${detail ? " portfolio-study--detail" : ""}`} aria-label={`${project.name}: ${description}`}><span className="portfolio-study-label">{label}</span><div className="portfolio-study-canvas">{visual}</div></div>;
 }

@@ -19,7 +19,7 @@ The enquiry form uses [FormSubmit AJAX](https://formsubmit.co/ajax-documentation
 
 For analytics, create a GA4 web stream and set `NEXT_PUBLIC_GA_MEASUREMENT_ID`. The site will then show an analytics choice; GA4 loads only after acceptance. The form tracks `generate_lead` after the provider accepts a submission, plus WhatsApp, email, and consultation clicks. Add Search Console and Bing verification tokens from the relevant accounts if using HTML meta verification. Rebuild and redeploy after changing public environment values. See [SEO_GROWTH_PLAN.md](SEO_GROWTH_PLAN.md) for keyword mapping, the local search approach, account setup, testing, and growth work.
 
-The portfolio contains 19 entries. Seven previews use captures of public websites; the other 12 use original code-drawn interface studies, clearly labelled as illustrative in the UI. Descriptions and functionality are limited to the supplied project details. `lib/portfolio.ts` is the source for project descriptions, categories, relationships and links. See `PORTFOLIO_ASSETS.md` for image provenance.
+The portfolio contains 25 entries: seven public website captures, twelve UI previews based on supplied project scope, and six original product concepts using sample content. Each visual type is labelled on the site. `lib/portfolio.ts` is the source for descriptions, categories, relationships and links. See `PORTFOLIO_ASSETS.md` for image provenance.
 
 StakleMeet and Manortha are shown without outbound live-site links, as requested. Testimonials remain omitted until real feedback is supplied.
 

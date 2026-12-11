@@ -8,6 +8,7 @@ import "./globals.css";
 import "./trust-enhancements.css";
 import "@/components/project-visual.css";
 import "@/components/portfolio-studies.css";
+import "@/components/portfolio-concepts.css";
 import "./portfolio/portfolio-spacing.css";
 
 export const metadata: Metadata = {
