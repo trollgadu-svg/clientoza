@@ -1,19 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Blocks, BriefcaseBusiness, Check, CircleHelp, Code2, Compass, Globe2, HeartHandshake, Headphones, Layers3, LayoutTemplate, Megaphone, MessageCircle, MonitorSmartphone, PenTool, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Target, TrendingUp, Wrench } from "lucide-react";
+import { ArrowUpRight, Blocks, BriefcaseBusiness, Check, CircleHelp, Code2, Compass, Globe2, HeartHandshake, Headphones, Layers3, LayoutTemplate, Megaphone, MessageCircle, PenTool, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Target, Wrench } from "lucide-react";
 import { HeroVisual } from "@/components/hero-visual";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { ProjectCard } from "@/components/project-card";
 import { featuredProjects } from "@/lib/portfolio";
 import { contact, industries, services, whatsappUrl } from "@/lib/site";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  title: { absolute: "Website & Software Development Company in Vizag | Clientoza" },
+  description: "Clientoza Digital is a software company based in Visakhapatnam, offering website development, mobile app development, custom software and SEO services across India.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Clientoza Digital",
+    title: "Website & Software Development Company in Vizag | Clientoza Digital",
+    description: "Websites, mobile applications, custom software and SEO services from a Visakhapatnam-based team serving India.",
+    url: "/",
+    images: [{ url: "/og-clientoza.png", width: 1200, height: 630, alt: "Clientoza Digital — One place. Every digital solution." }],
+  },
+  twitter: { card: "summary_large_image", title: "Clientoza Digital | Software Company in Vizag", description: "Website, mobile app and software development plus SEO services across India.", images: ["/og-clientoza.png"] },
+};
 
 const capabilities = [
-  { icon: MonitorSmartphone, title: "Websites & applications", text: "Digital experiences that help people understand, trust and choose your business." },
-  { icon: Blocks, title: "Custom business solutions", text: "Tools shaped around your processes, people and next stage of growth." },
-  { icon: TrendingUp, title: "Digital growth & marketing", text: "Search, campaigns and content planned around meaningful business goals." },
-  { icon: Headphones, title: "Technical support", text: "Practical help to keep your digital presence useful after launch." },
+  { icon: LayoutTemplate, title: "Website development", text: "Business websites and landing pages that explain your offer and make enquiries easy.", href: "/services/website-development" },
+  { icon: Smartphone, title: "Mobile application development", text: "Mobile experiences planned around the tasks your customers or team need to complete.", href: "/services/mobile-app-development" },
+  { icon: Blocks, title: "Custom software development", text: "Business tools designed around your workflow, users and agreed requirements.", href: "/services/custom-software" },
+  { icon: Search, title: "SEO services", text: "Technical foundations, useful pages and search planning for the people you want to reach.", href: "/services/search-engine-optimisation" },
 ];
 const challenges = [
   { problem: "Not receiving enough enquiries?", solution: "Conversion-focused websites and landing pages", href: "/services/website-development" },
@@ -47,16 +60,17 @@ const faqs = [
   { q: "Can you help if I'm not sure what I need yet?", a: "Yes. Tell us the business problem or goal, and a discovery conversation can help define the right scope." },
   { q: "How does a project start?", a: "It starts with a consultation. We then review your requirements and share a proposal with the recommended scope and next steps." },
   { q: "Do you support projects after launch?", a: "Support and improvement planning can be included in the project scope. We can discuss the right arrangement for your needs." },
-  { q: "How much will my project cost?", a: "Cost depends on the scope, features and level of design or marketing support needed. Share your goals and we can prepare a suitable proposal." },
+  { q: "How much will my project cost?", a: "A limited-scope business website starts at ₹3,999 and a basic mobile app starts at ₹7,999. Final pricing depends on the agreed features and requirements. Domain, hosting, backend, third-party services, app-store publishing and maintenance are quoted separately unless included in your proposal." },
+  { q: "Can your SEO services guarantee a first-place Google ranking?", a: "No. Search rankings depend on many factors outside any agency's control. We can review your site and target searches, improve relevant pages and technical foundations, and measure progress after launch." },
 ];
 
 export default function Home() {
   return <main id="main">
-    <section className="hero"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow"><span className="eyebrow-line"/> VISAKHAPATNAM BASED · WORKING ACROSS INDIA</span><h1>Websites, Software &amp; <span>Digital Marketing</span> That Move Your Business Forward.</h1><p>Have a website to launch, an app idea to shape, or a business process to simplify? Tell us what you need. We&apos;ll help define the right scope, then design and build around it.</p><div className="hero-actions"><Link href="/contact" className="button button-primary">Discuss Your Project</Link><Link href="/portfolio" className="button button-outline">See Our Work</Link></div><div className="hero-foot"><span>Explore live projects, then talk directly with our team.</span></div></div><HeroVisual/></div></section>
+    <section className="hero"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow"><span className="eyebrow-line"/> VISAKHAPATNAM BASED · WORKING ACROSS INDIA</span><h1>Website, Mobile App &amp; <span>Software Development</span> That Moves Your Business Forward.</h1><p>Clientoza Digital is a software company based in Visakhapatnam, serving businesses across India. We build websites, mobile applications and custom software, and provide SEO services to help the right people find you. Tell us what you need and we&apos;ll help define the right scope.</p><div className="hero-actions"><Link href="/contact" className="button button-primary">Discuss Your Project</Link><Link href="/portfolio" className="button button-outline">See Our Work</Link></div><div className="hero-foot"><span>Explore live projects, then talk directly with our team.</span></div></div><HeroVisual/></div></section>
 
     <section className="home-proof" aria-label="Why start a conversation with Clientoza"><div className="container home-proof-grid"><div><strong>See the work</strong><span>Inspect live websites and the scope behind each project.</span></div><div><strong>Get a clear proposal</strong><span>Discuss requirements, deliverables and pricing before work begins.</span></div><div><strong>Speak directly</strong><span>Reach us on WhatsApp, email or through the enquiry form.</span></div></div></section>
 
-    <section className="capabilities section-tight"><div className="container"><div className="capabilities-intro"><span className="section-kicker">WHAT WE BRING TOGETHER</span><h2>One connected approach.<br/><span>More room to grow.</span></h2></div><div className="capability-grid">{capabilities.map(item=><article className="capability-card" key={item.title}><div className="icon-box"><item.icon size={25} strokeWidth={1.8}/></div><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
+    <section className="capabilities section-tight"><div className="container"><div className="capabilities-intro"><span className="section-kicker">CORE SERVICES</span><h2>Build what matters.<br/><span>Help people find it.</span></h2></div><div className="capability-grid">{capabilities.map(item=><Link href={item.href} className="capability-card" key={item.title}><div className="icon-box"><item.icon size={25} strokeWidth={1.8}/></div><h3>{item.title}</h3><p>{item.text}</p><span className="capability-link">Explore service <ArrowUpRight size={15}/></span></Link>)}</div></div></section>
 
     <section className="section challenges-section"><div className="container challenges-layout"><div className="section-intro sticky-intro"><span className="section-kicker">THE CHALLENGES WE SOLVE</span><h2>Your Business Deserves More Than Just a Website.</h2><p>Disconnected tools and unclear marketing can hold good businesses back. Start with the challenge. Then choose the digital solution that helps solve it.</p><Link href="/contact" className="text-link">Talk through your challenge <ArrowUpRight size={18}/></Link></div><div className="challenge-list">{challenges.map((item,index)=><Link href={item.href} className="challenge-row" key={item.problem}><span className="challenge-number">0{index+1}</span><span><strong>{item.problem}</strong><small>{item.solution}</small></span><ArrowUpRight size={22}/></Link>)}</div></div></section>
 

@@ -1,6 +1,6 @@
 # Clientoza Digital SEO audit
 
-**Review date:** 11 December 2026
+**Review date:** 12 December 2026
 
 **Market:** Visakhapatnam first; services available across India
 **Scope:** local Next.js static export, repository content, and a qualitative web search review. This is not a Google ranking report.
@@ -16,13 +16,19 @@ The configured `https://clientoza.in/`, `/robots.txt` and `/sitemap.xml` could n
 | Check | Result |
 | --- | --- |
 | Static HTML | 182 exported HTML pages; primary page content is generated in HTML. |
-| Internal links | 15,756 internal links passed the export link checker after the Vizag page update. |
+| Internal links | 15,760 internal links passed the export link checker after the homepage update. |
 | Sitemap | 178 URLs; excludes the noindex thank-you page. |
 | Nested service pages | 100 generated subservice URLs. |
 | Titles, descriptions and headings | All 181 `index.html` pages had a title, description and one H1. The only duplicated title/description belonged to the two not-found outputs. |
 | Canonicals | Present on indexable pages; absent only on the two not-found outputs and the noindex thank-you page. |
 | Structured data | Organization, WebSite, Service, Breadcrumb and Article markup exists where relevant. No fabricated address or review rating was found. |
 | Live indexation and speed | Not established. The public domain was not fetchable from the review environment; no Search Console or field performance data was available. |
+
+## Homepage review
+
+The homepage now describes Clientoza as a software company based in Visakhapatnam. Its title, description and H1 explain the development offer, and the first service section links directly to website development, mobile application development, custom software development and SEO services. The exported HTML contains these words and links, plus a canonical URL and the social preview image. The page also gives the real starter prices with scope conditions and answers the question about guaranteed SEO rankings honestly.
+
+The homepage is the broad company introduction. The four dedicated service pages remain the better destinations for detailed service searches; each needs its own specific scope, examples and buyer guidance. Repeating all four search phrases across every section would make the page less useful and would not guarantee rankings.
 
 ## Priority 1: make the site measurable after deployment
 
@@ -57,9 +63,13 @@ These are **intent themes**, not measured keyword volumes or rank positions. Use
 
 | Search intent | Best current destination | Main gap or next step |
 | --- | --- | --- |
+| “software company in Vizag”, “software company in Visakhapatnam” | `/` and `/locations/visakhapatnam/` | Add verified team details and stronger evidence of delivered software work. |
 | “website developer in Visakhapatnam”, “website development company Vizag” | `/locations/visakhapatnam/` | Add genuine local delivery details and an approved website example. |
 | “digital marketing agency in Vizag”, “SEO services Vizag” | `/locations/visakhapatnam/` plus relevant service page | Add marketing-specific local details; consider a separate local page only if there is distinct evidence and content. |
 | “website development services India” | `/services/website-development/` | Show scope choices, handover, maintenance and real work. |
+| “mobile application development India” | `/services/mobile-app-development/` | Explain supported platforms, first-version scope and release conditions. |
+| “custom software development India” | `/services/custom-software/` | Show a verified workflow problem, the delivered system and a genuine screen. |
+| “SEO services India” | `/services/search-engine-optimisation/` | Explain the audit, content, technical work and measurement process without ranking guarantees. |
 | “digital marketing services India” | `/services/digital-marketing/` | Explain channels, reporting, what is included and how success is assessed. |
 | “affordable website development India”, “low cost business website” | `/startups/` | Keep ₹3,999 scope precise and add a decision guide; no discount-sale framing. |
 | “affordable mobile app development India”, “basic app starting price” | `/startups/` | Clarify platform, functionality and release exclusions. |

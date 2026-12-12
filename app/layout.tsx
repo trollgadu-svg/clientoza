@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined, other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined },
 };
 
-const organization = { "@context": "https://schema.org", "@type": "Organization", "@id": `${contact.websiteUrl}/#organization`, name: "Clientoza Digital", url: contact.websiteUrl, logo: `${contact.websiteUrl}/logo-dark.svg`, email: contact.email, telephone: `+${contact.whatsapp}`, sameAs: [contact.linkedin, contact.instagram].filter(Boolean) };
+const organization = { "@context": "https://schema.org", "@type": "Organization", "@id": `${contact.websiteUrl}/#organization`, name: "Clientoza Digital", description: "Software company based in Visakhapatnam, India, offering website development, mobile application development, custom software, SEO and digital marketing services.", url: contact.websiteUrl, logo: `${contact.websiteUrl}/logo-dark.svg`, email: contact.email, telephone: `+${contact.whatsapp}`, sameAs: [contact.linkedin, contact.instagram].filter(Boolean) };
 const website = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${contact.websiteUrl}/#website`, name: "Clientoza Digital", url: contact.websiteUrl, publisher: { "@id": organization["@id"] } };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
