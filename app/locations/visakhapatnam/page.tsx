@@ -1,3 +1,4 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Check, Mail, MessageCircle } from "lucide-react";
@@ -10,12 +11,12 @@ const localServices = ["website-development", "ecommerce-development", "search-e
 const serviceItems = localServices.map(slug => services.find(service => service.slug === slug)).filter((service): service is (typeof services)[number] => Boolean(service));
 const examples = ["five63", "outdoor-project-calculator", "mailflow"].map(slug => projects.find(project => project.slug === slug)).filter((project): project is (typeof projects)[number] => Boolean(project));
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageMetadata({
   title: "Website Development & Digital Marketing in Vizag",
   description: "Clientoza Digital is based in Visakhapatnam. Explore website development, SEO, digital marketing, apps and software for Vizag businesses, with clear scope and consultation options.",
   alternates: { canonical: "/locations/visakhapatnam/" },
   openGraph: { title: "Website Development & Digital Marketing in Vizag", description: "Explore websites, SEO, marketing and software with Clientoza Digital, based in Visakhapatnam.", url: "/locations/visakhapatnam/" },
-};
+});
 
 export default function VisakhapatnamPage() {
   const breadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${contact.websiteUrl}/` }, { "@type": "ListItem", position: 2, name: "Visakhapatnam", item: `${contact.websiteUrl}/locations/visakhapatnam/` }] };

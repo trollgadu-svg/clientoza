@@ -1,3 +1,4 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BadgeCheck, Check, CheckCircle2, CircleHelp, Compass, ExternalLink, Globe2, Lightbulb, Mail, MessageCircle, Rocket, Smartphone, Store, Users } from "lucide-react";
@@ -7,12 +8,12 @@ import { projects } from "@/lib/portfolio";
 import { contact, whatsappUrl } from "@/lib/site";
 import "./startups.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageMetadata({
   title: { absolute: "Affordable Website & App Development for Startups | Clientoza" },
   description: "Starting a business? Explore basic business website development from ₹3,999 and mobile app development from ₹7,999, with practical guidance from Clientoza Digital.",
   alternates: { canonical: "/startups/" },
   openGraph: { title: "Startup Website & App Packages | Clientoza Digital", description: "A practical digital beginning for entrepreneurs: business websites from ₹3,999 and basic mobile apps from ₹7,999, subject to scope.", url: "/startups/" },
-};
+});
 
 const packages = [
   {

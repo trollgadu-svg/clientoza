@@ -17,6 +17,7 @@ const seoIssues = [];
 const titles = new Map();
 const descriptions = new Map();
 const indexableUrls = new Set();
+const assetPaths = new Set();
 const homeHtml = await readFile(path.join(root, "index.html"), "utf8");
 const siteUrl = (homeHtml.match(/<link rel="canonical" href="([^"]+)"/)?.[1] || "https://clientoza.in/").replace(/\/$/, "");
 let links = 0;
@@ -40,6 +41,19 @@ for (const file of htmlFiles) {
     if (h1Count !== 1) seoIssues.push(`${relative}: ${h1Count} H1 headings`);
     if (route === "/thank-you/" && !/<meta name="robots" content="noindex/.test(html)) seoIssues.push(`${relative}: missing noindex`);
     if (route !== "/thank-you/" && /<meta name="robots" content="noindex/.test(html)) seoIssues.push(`${relative}: unexpected noindex`);
+    if (route !== "/thank-you/") {
+      const social = Object.fromEntries([...html.matchAll(/<meta (?:property|name)="((?:og:|twitter:)[^"]+)" content="([^"]*)"/g)].map(match => [match[1], match[2]]));
+      if (social["og:url"] !== canonical) seoIssues.push(`${relative}: social URL does not match canonical`);
+      for (const key of ["og:title", "og:description", "og:site_name", "og:image", "twitter:title", "twitter:description", "twitter:image"]) {
+        if (!social[key]) seoIssues.push(`${relative}: missing ${key}`);
+      }
+      if (route !== "/" && (social["og:title"] === "Clientoza Digital" || social["twitter:title"] === "Clientoza Digital")) seoIssues.push(`${relative}: generic social title`);
+      for (const key of ["og:image", "twitter:image"]) {
+        const imageUrl = social[key];
+        if (imageUrl?.endsWith(".svg")) seoIssues.push(`${relative}: ${key} needs a raster image for sharing`);
+        if (imageUrl?.startsWith(`${siteUrl}/`)) assetPaths.add(new URL(imageUrl).pathname);
+      }
+    }
     const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => {
       try { return JSON.parse(match[1]); } catch { seoIssues.push(`${relative}: invalid JSON-LD`); return null; }
     }).filter(Boolean);
@@ -48,6 +62,11 @@ for (const file of htmlFiles) {
     if (route.startsWith("/services/") && route !== "/services/" && !schema.some(item => item["@type"] === "Service")) seoIssues.push(`${relative}: missing Service schema`);
     if (route === "/locations/visakhapatnam/" && (!schema.some(item => item["@type"] === "Service") || !schema.some(item => item["@type"] === "BreadcrumbList"))) seoIssues.push(`${relative}: missing local schema`);
     for (const match of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(match[0])) seoIssues.push(`${relative}: image without alt text`);
+  }
+  for (const match of html.matchAll(/<(?:img|script|link)\b[^>]*>/g)) {
+    const tag = match[0];
+    const asset = tag.match(/\b(?:src|href)="(\/[^"?#]*)(?:[?#][^"]*)?"/)?.[1];
+    if (asset && !asset.startsWith("//") && (tag.startsWith("<img") || tag.startsWith("<script") || /rel="(?:stylesheet|icon|apple-touch-icon|preload|modulepreload)"/.test(tag))) assetPaths.add(asset);
   }
   for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     const href = match[1];
@@ -59,6 +78,12 @@ for (const file of htmlFiles) {
     try { if (!(await stat(target)).isFile()) missing.add(`${path.relative(root, file)} -> ${href}`); }
     catch { missing.add(`${path.relative(root, file)} -> ${href}`); }
   }
+}
+for (const asset of assetPaths) {
+  const target = path.resolve(root, `.${decodeURIComponent(asset)}`);
+  if (!target.startsWith(`${root}${path.sep}`)) { seoIssues.push(`asset outside export: ${asset}`); continue; }
+  try { if (!(await stat(target)).isFile()) seoIssues.push(`missing asset: ${asset}`); }
+  catch { seoIssues.push(`missing asset: ${asset}`); }
 }
 const servicePages = htmlFiles.filter(file => path.relative(root, file).split(path.sep)[0] === "services" && path.relative(root, file).split(path.sep).length === 4).length;
 const contactHtml = await readFile(path.join(root, "contact", "index.html"), "utf8");
@@ -76,7 +101,7 @@ for (const url of indexableUrls) if (!sitemapUrls.includes(url)) seoIssues.push(
 for (const url of sitemapUrls) if (!indexableUrls.has(url)) seoIssues.push(`sitemap: unexpected ${url}`);
 const robots = await readFile(path.join(root, "robots.txt"), "utf8");
 if (!robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`)) seoIssues.push("robots: missing matching sitemap URL");
-console.log(`Checked ${htmlFiles.length} HTML pages and ${links} internal links. Nested service pages: ${servicePages}.`);
+console.log(`Checked ${htmlFiles.length} HTML pages, ${links} internal links and ${assetPaths.size} assets. Nested service pages: ${servicePages}. Sitemap URLs: ${sitemapUrls.length}.`);
 if (missing.size) console.error(`Missing links:\n${[...missing].slice(0, 30).join("\n")}`);
 if (suspicious.length) console.error(`Text encoding needs review: ${suspicious.slice(0, 30).join(", ")}`);
 if (seoIssues.length) console.error(`SEO issues (${seoIssues.length}):\n${seoIssues.slice(0, 40).join("\n")}`);

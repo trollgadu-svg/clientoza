@@ -2,6 +2,10 @@
 
 Research snapshot: 7 December 2026. Clientoza is based in Visakhapatnam, Andhra Pradesh, and serves businesses throughout India. Vizag is the main local focus. Clientoza also provides offline service but has no public customer-facing office address. Whether offline work includes visits to customers during stated business hours is being confirmed.
 
+## Final technical review
+
+The 12 December 2026 review found a domain access blocker: Google Public DNS returned NXDOMAIN for both `clientoza.in` and `www.clientoza.in`. Confirm registration, nameservers and Vercel DNS before checking live indexing. The local production build and expanded SEO checker pass. See [SEO_AUDIT.md](SEO_AUDIT.md) for exact counts, implemented fixes and remaining limitations.
+
 ## Keyword research status
 
 The map below is **provisional**. Live search results show service pages and local agencies competing for these queries, which supports commercial intent. Search volume, CPC, keyword difficulty and Clientoza rankings are **unknown**: no Clientoza Search Console, Google Ads Keyword Planner or OpenSEO project is connected. Do not publish numeric demand or difficulty claims. Revisit the map with first-party query data and market metrics before assigning final primary keywords.
@@ -12,7 +16,7 @@ Observed competition includes [Nithish Software Solutions](https://nssorg.com/) 
 
 | Page | Primary theme and intent | Secondary phrases to answer on the same page |
 | --- | --- | --- |
-| `/` | Clientoza Digital brand and India-wide digital solutions; navigational/commercial | Based in Visakhapatnam, websites, software, digital marketing across India |
+| `/` | Clientoza Digital brand and software company in Visakhapatnam; navigational/commercial | Based in Visakhapatnam, websites, software, digital marketing across India |
 | `/locations/visakhapatnam/` | Web development and digital marketing services in Visakhapatnam; local commercial | Website development company in Vizag, web design in Visakhapatnam, digital marketing agency in Vizag, SEO services in Vizag |
 | `/services/website-development/` | Website development services across India; commercial | Business websites, redesign, responsive design |
 | `/services/website-development/web-application-development/` | Web application development; commercial | Browser-based workflow tools, interactive web apps |

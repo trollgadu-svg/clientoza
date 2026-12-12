@@ -1,3 +1,4 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,7 +11,7 @@ import { contact, services, whatsappUrl } from "@/lib/site";
 
 export const dynamicParams=false;
 export function generateStaticParams(){return subservices.map(s=>({slug:s.parentSlug,subslug:s.slug}));}
-export async function generateMetadata({params}:{params:Promise<{slug:string;subslug:string}>}):Promise<Metadata>{const {slug,subslug}=await params;const item=subservices.find(s=>s.parentSlug===slug&&s.slug===subslug);const parent=services.find(s=>s.slug===slug);return item&&parent?{title:`${item.title} - ${parent.title}`,description:`${item.intro} ${item.approach}`,alternates:{canonical:serviceUrl(item)+"/"}}:{};}
+export async function generateMetadata({params}:{params:Promise<{slug:string;subslug:string}>}):Promise<Metadata>{const {slug,subslug}=await params;const item=subservices.find(s=>s.parentSlug===slug&&s.slug===subslug);const parent=services.find(s=>s.slug===slug);return item&&parent ? withPageMetadata({title:`${item.title} - ${parent.title}`,description:`${item.intro} ${item.approach}`,alternates:{canonical:serviceUrl(item)+"/"}}) : {};}
 
 export default async function SubservicePage({params}:{params:Promise<{slug:string;subslug:string}>}){
   const {slug,subslug}=await params;

@@ -1,3 +1,4 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,7 +10,7 @@ import { contact, industries, services } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams(){return projects.map(project=>({slug:project.slug}));}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const p=projects.find(item=>item.slug===slug);return p?{title:p.slug==="ecommerce-websites"?{absolute:"E-commerce Platform Development | Clientoza Digital"}:`${p.name} | ${p.conceptOnly?"Product Concept":p.category}`,description:p.summary,alternates:{canonical:`/portfolio/${slug}/`},openGraph:{title:`${p.name} | Clientoza Digital`,description:p.summary,...(p.imageType==="actual"?{images:[{url:p.image,alt:p.imageAlt}]}:{})}}:{};}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const p=projects.find(item=>item.slug===slug);return p ? withPageMetadata({title:p.slug==="ecommerce-websites"?{absolute:"E-commerce Platform Development | Clientoza Digital"}:`${p.name} | ${p.conceptOnly?"Product Concept":p.category}`,description:p.summary,alternates:{canonical:`/portfolio/${slug}/`},openGraph:{title:`${p.name} | Clientoza Digital`,description:p.summary,...(p.imageType==="actual"?{images:[{url:p.image,alt:p.imageAlt}]}:{})}}) : {};}
 
 export default async function ProjectPage({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;const p=projects.find(item=>item.slug===slug);if(!p)notFound();

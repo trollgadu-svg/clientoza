@@ -1,8 +1,9 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contact } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "How Clientoza Digital handles website enquiries, contact details and optional analytics.", alternates: { canonical: "/privacy/" } };
+export const metadata: Metadata = withPageMetadata({ title: "Privacy Policy", description: "How Clientoza Digital handles website enquiries, contact details and optional analytics.", alternates: { canonical: "/privacy/" } });
 
 export default function PrivacyPage() {
   const provider = contact.web3FormsAccessKey ? "Web3Forms" : "FormSubmit";

@@ -1,14 +1,15 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { serviceUrl, subservices } from "@/lib/service-catalogue";
 import { services } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageMetadata({
   title: "Digital Services and Solutions",
   description: "Explore website, e-commerce, mobile app, software, SEO, marketing and branding services from Clientoza Digital in Visakhapatnam, available across India.",
   alternates: { canonical: "/services/" },
-};
+});
 
 export default function ServicesPage() {
   const catalogue = services.filter(service => subservices.some(item => item.parentSlug === service.slug));

@@ -1,3 +1,4 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Blocks, BriefcaseBusiness, Check, CircleHelp, Code2, Compass, Globe2, HeartHandshake, Headphones, Layers3, LayoutTemplate, Megaphone, MessageCircle, PenTool, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Target, Wrench } from "lucide-react";
@@ -7,7 +8,7 @@ import { ProjectCard } from "@/components/project-card";
 import { featuredProjects } from "@/lib/portfolio";
 import { contact, industries, services, whatsappUrl } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageMetadata({
   title: { absolute: "Website & Software Development Company in Vizag | Clientoza" },
   description: "Clientoza Digital is a software company based in Visakhapatnam, offering website development, mobile app development, custom software and SEO services across India.",
   alternates: { canonical: "/" },
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     images: [{ url: "/og-clientoza.png", width: 1200, height: 630, alt: "Clientoza Digital — One place. Every digital solution." }],
   },
   twitter: { card: "summary_large_image", title: "Clientoza Digital | Software Company in Vizag", description: "Website, mobile app and software development plus SEO services across India.", images: ["/og-clientoza.png"] },
-};
+});
 
 const capabilities = [
   { icon: LayoutTemplate, title: "Website development", text: "Business websites and landing pages that explain your offer and make enquiries easy.", href: "/services/website-development" },

@@ -1,3 +1,4 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,7 +20,7 @@ const useCases:Record<string,string[]>={
 
 export const dynamicParams=false;
 export function generateStaticParams(){return industries.map(i=>({slug:i.slug}));}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const i=industries.find(item=>item.slug===slug);return i?{title:`${i.title} Digital Solutions`,description:i.description,alternates:{canonical:`/industries/${slug}/`}}:{};}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const i=industries.find(item=>item.slug===slug);return i ? withPageMetadata({title:`${i.title} Digital Solutions`,description:i.description,alternates:{canonical:`/industries/${slug}/`}}) : {};}
 export default async function IndustryPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const industry=industries.find(i=>i.slug===slug);if(!industry)notFound();const related=industry.projects.map(id=>projects.find(p=>p.slug===id)).filter(p=>p!==undefined);
 const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:`${contact.websiteUrl}/`},{"@type":"ListItem",position:2,name:"Industries",item:`${contact.websiteUrl}/industries/`},{"@type":"ListItem",position:3,name:industry.title,item:`${contact.websiteUrl}/industries/${slug}/`}]};
 return <main id="main"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}}/><section className="page-hero"><div className="container"><nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/industries">Industries</Link><span>/</span><span aria-current="page">{industry.title}</span></nav><span className="section-kicker">INDUSTRY SOLUTIONS</span><h1>{industry.title}<span className="page-hero-dot">.</span></h1><p>{industry.description}</p><div className="hero-actions"><Link href="/contact" className="button button-primary">Discuss Your Project</Link></div></div></section>

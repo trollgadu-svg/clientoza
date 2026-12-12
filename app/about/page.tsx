@@ -1,3 +1,4 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Blocks, Compass, Layers3, MessageSquareText, MonitorSmartphone, Sparkles, TrendingUp } from "lucide-react";
@@ -5,7 +6,7 @@ import { ProjectCard } from "@/components/project-card";
 import { projects } from "@/lib/portfolio";
 import { contact } from "@/lib/site";
 
-export const metadata: Metadata = { title: "About Us", description: "Meet Clientoza Digital, based in Visakhapatnam and serving businesses across India with websites, software, design and digital growth.", alternates: { canonical: "/about/" } };
+export const metadata: Metadata = withPageMetadata({ title: "About Us", description: "Meet Clientoza Digital, based in Visakhapatnam and serving businesses across India with websites, software, design and digital growth.", alternates: { canonical: "/about/" } });
 
 export default function AboutPage() { return <main id="main">
   <section className="page-hero"><div className="container"><span className="section-kicker">ABOUT CLIENTOZA DIGITAL</span><h1>One place.<br/><span>Every digital solution.</span></h1><p>Based in {contact.baseLocation}, we connect design, development and digital growth for businesses across {contact.serviceArea}.</p><div className="hero-actions"><Link href="/contact" className="button button-primary">Start a Conversation</Link><Link href="/portfolio" className="button button-outline">Explore Our Work</Link></div></div></section>

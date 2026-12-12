@@ -1,3 +1,4 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = insights.find(i => i.slug === slug);
   if (!article) return {};
-  return { title: article.title, description: article.excerpt, alternates: { canonical: `/insights/${slug}/` }, openGraph: { type: "article", title: article.title, description: article.excerpt, images: [{ url: `/insights/${slug}.svg`, alt: `${article.title} article cover` }], publishedTime: article.publishedAt || insightContentDate, modifiedTime: article.updatedAt || article.publishedAt || insightContentDate } };
+  return withPageMetadata({ title: article.title, description: article.excerpt, alternates: { canonical: `/insights/${slug}/` }, openGraph: { type: "article", title: article.title, description: article.excerpt, publishedTime: article.publishedAt || insightContentDate, modifiedTime: article.updatedAt || article.publishedAt || insightContentDate } });
 }
 
 export default async function ArticlePage({ params }: Props) {

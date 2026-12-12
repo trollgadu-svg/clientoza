@@ -1,3 +1,4 @@
+import { withPageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,7 +11,7 @@ export function generateStaticParams() { return insightCategories.map(category =
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   const name = insightCategories.find(value => categorySlug(value) === category);
-  return name ? { title: `${name} Insights`, description: `Read Clientoza Digital articles about ${name.toLowerCase()}, with practical questions and next steps.`, alternates: { canonical: `/insights/category/${category}/` } } : {};
+  return name ? withPageMetadata({ title: `${name} Insights`, description: `Read Clientoza Digital articles about ${name.toLowerCase()}, with practical questions and next steps.`, alternates: { canonical: `/insights/category/${category}/` } }) : {};
 }
 export default async function CategoryPage({ params }: Props) {
   const { category } = await params;

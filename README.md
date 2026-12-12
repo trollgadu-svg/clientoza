@@ -35,6 +35,8 @@ Legal pages are starter content. The business should review legal copy, project 
 
 - `lib/site.ts`: contact configuration, services and industries.
 - `lib/service-catalogue.ts`: 100 focused service descriptions and nested routes.
+- `lib/service-guides.ts`: scope, quotation guidance and FAQs for the five priority services.
+- `lib/page-metadata.ts`: complete page-specific social metadata with shared image defaults.
 - `lib/portfolio.ts`: 19 portfolio entries and category relationships.
 - `lib/insights.ts`: original article content, categories and editorial dates.
 - `app/portfolio/`, `app/industries/`, `app/services/`, `app/insights/`: static page routes.
@@ -45,7 +47,7 @@ Legal pages are starter content. The business should review legal copy, project 
 - `public/insights/`: ten original vector article covers.
 - `public/og-clientoza.png`: social sharing image, regenerated with `node scripts/generate-social-image.mjs`.
 
-Run `node scripts/verify-export.mjs` after `npm run build` to check generated service pages and internal links. Run `node scripts/generate-route-catalogue.mjs` to refresh [ROUTE_CATALOGUE.md](ROUTE_CATALOGUE.md). Local browser QA helpers are `scripts/qa-browser.mjs` and `scripts/qa-interactions.mjs`; the interaction suite mocks form provider responses and does not prove email delivery.
+Run `node scripts/verify-export.mjs` after `npm run build` to check generated pages, titles, descriptions, canonicals, sitemap coverage, schema, social previews, referenced assets and internal links. Run `node scripts/generate-route-catalogue.mjs` to refresh [ROUTE_CATALOGUE.md](ROUTE_CATALOGUE.md). Local browser QA helpers are `scripts/qa-browser.mjs` and `scripts/qa-interactions.mjs`; the interaction suite mocks form provider responses and does not prove email delivery.
 
 ## Brand files
 
