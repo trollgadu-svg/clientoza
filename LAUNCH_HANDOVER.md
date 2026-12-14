@@ -1,3 +1,11 @@
+## Web3Forms switch ? 14 December 2026
+
+The business owner supplied a public Web3Forms access key, now configured as the shared site default. All enquiry forms use Web3Forms, with hidden fields for native POST and the existing client-side CAPTCHA, timeout and recovery handling. The privacy page selects Web3Forms automatically.
+
+A browser request from https://www.clientoza.in/contact/ returned HTTP 200 and `success: true` with "Form submitted successfully!". Test subject: "Clientoza - Web3Forms browser delivery test". Inbox receipt still requires the mailbox owner to confirm. Command-line requests encountered Cloudflare verification; the browser request was accepted. This tested provider acceptance, not completion of the visible hCaptcha by a visitor.
+
+Deploy the updated code to apply this change to the public forms. If Vercel already sets NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY, ensure it matches the supplied key; a rebuild is required. Enable hCaptcha in the Web3Forms dashboard to enforce the existing CAPTCHA server-side. Earlier FormSubmit activation instructions below are historical.
+
 # Clientoza Digital launch handover
 
 ## Update: 14 December 2026
