@@ -7,6 +7,8 @@ export const contact = {
   serviceArea: process.env.NEXT_PUBLIC_SERVICE_AREA?.trim() || "India",
   websiteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") || "https://www.clientoza.in",
   web3FormsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || "",
+  // Public recipient identifier supplied by FormSubmit; not the private activation token.
+  formSubmitId: process.env.NEXT_PUBLIC_FORMSUBMIT_ID?.trim() || "c595f11d8fba0ecebf45f261ad563ed2",
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "",
 };
 

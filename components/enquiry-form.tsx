@@ -20,7 +20,7 @@ export function EnquiryForm({ compact = false, source = "contact", startup = fal
   const [error, setError] = useState("");
   const [recovery, setRecovery] = useState<{ email: string; whatsapp: string } | null>(null);
   const useWeb3Forms = Boolean(contact.web3FormsAccessKey);
-  const endpoint = useWeb3Forms ? "https://api.web3forms.com/submit" : `https://formsubmit.co/ajax/${contact.email}`;
+  const endpoint = useWeb3Forms ? "https://api.web3forms.com/submit" : `https://formsubmit.co/ajax/${contact.formSubmitId}`;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
