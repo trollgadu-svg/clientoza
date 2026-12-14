@@ -5,7 +5,7 @@ export const contact = {
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL?.trim() || "",
   baseLocation: process.env.NEXT_PUBLIC_BASE_LOCATION?.trim() || "Visakhapatnam, Andhra Pradesh",
   serviceArea: process.env.NEXT_PUBLIC_SERVICE_AREA?.trim() || "India",
-  websiteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") || "https://clientoza.in",
+  websiteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") || "https://www.clientoza.in",
   web3FormsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || "",
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "",
 };

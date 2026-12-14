@@ -1,15 +1,16 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { CaptchaField } from "@/components/captcha-field";
 import { contact, services } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
+import { submitEnquiry, submissionErrorMessage } from "@/lib/form-submission";
 
 type Status = "idle" | "submitting" | "success" | "error";
-type ProviderReply = { success?: boolean | string; message?: string };
 
 export function EnquiryForm({ compact = false, source = "contact", startup = false }: { compact?: boolean; source?: string; startup?: boolean }) {
+  const messageHelpId = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const pendingRef = useRef(false);
   const lastSuccess = useRef<{ fingerprint: string; at: number } | null>(null);
@@ -86,7 +87,7 @@ export function EnquiryForm({ compact = false, source = "contact", startup = fal
       message: fields.message,
       consent: "Yes — contact me about this enquiry",
       enquiry_source: source,
-      enquiry_page: `${contact.websiteUrl}${window.location.pathname}`,
+      enquiry_page: `${window.location.origin}${window.location.pathname}`,
     };
     if (useWeb3Forms) {
       payload.access_key = contact.web3FormsAccessKey;
@@ -98,18 +99,17 @@ export function EnquiryForm({ compact = false, source = "contact", startup = fal
       payload._replyto = fields.email;
       payload._template = "table";
       payload._honey = "";
-      payload._url = `${contact.websiteUrl}${window.location.pathname}`;
+      payload._url = `${window.location.origin}${window.location.pathname}`;
     }
     pendingRef.current = true;
     setStatus("submitting");
     setError("");
     try {
-      const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
-      const reply: ProviderReply = await response.json();
-      if (!response.ok || (reply.success !== true && reply.success !== "true")) {
+      const result = await submitEnquiry(endpoint, payload);
+      if (!result.accepted) {
         if (useWeb3Forms) { captchaResetRef.current?.(); setCaptchaToken(""); }
         setStatus("error");
-        setError(response.status === 429 ? "Too many attempts. Please wait and try again." : "We couldn't send your enquiry. Please try again or contact us by WhatsApp or email.");
+        setError(submissionErrorMessage(result));
         return;
       }
       lastSuccess.current = { fingerprint, at: Date.now() };
@@ -133,11 +133,11 @@ export function EnquiryForm({ compact = false, source = "contact", startup = fal
     <div className="form-row"><label>{startup ? "WhatsApp Number" : "Phone / WhatsApp number"} <span>*</span><input name="phone" type="tel" placeholder="+91 98765 43210" autoComplete="tel" inputMode="tel" pattern="[+0-9\(\) .\-]{8,22}" title="Use 8 to 15 digits; spaces and country code are fine." onInput={event => event.currentTarget.setCustomValidity("")} required/></label><label>{startup ? "Business / Startup Name" : "Company name"}<input name="company" type="text" placeholder={startup ? "Your idea or business name (optional)" : "Your company (optional)"} autoComplete="organization" maxLength={120}/></label></div>
     {startup ? <label>What do you want to build? <span>*</span><select name="service" defaultValue="" required><option value="" disabled>Choose an option</option><option>Business Website</option><option>Mobile Application</option><option>E-commerce Website</option><option>Custom Software</option><option>Not Sure – Need Guidance</option></select></label> : <div className="form-row"><label>Website URL<input name="website" type="url" placeholder="https://example.com (optional)" autoComplete="url" maxLength={300}/></label><label>Service required <span>*</span><select name="service" defaultValue="" required><option value="" disabled>Select a service</option>{services.map(service => <option key={service.slug} value={service.title}>{service.title}</option>)}<option value="Not sure yet">Not sure yet</option></select></label></div>}
     <label>{startup ? "Approximate Budget" : "Project budget"}<select name="budget" defaultValue=""><option value="">Select a range (optional)</option>{startup ? <><option>Under ₹5,000</option><option>₹5,000 – ₹10,000</option><option>₹10,000 – ₹25,000</option><option>Above ₹25,000</option><option>Not sure yet</option></> : <><option>Under ₹50,000</option><option>₹50,000 – ₹2 lakh</option><option>₹2 lakh – ₹5 lakh</option><option>Above ₹5 lakh</option><option>Still planning</option></>}</select></label>
-    <label>{startup ? "Describe Your Idea" : "Project description"} <span>*</span><textarea name="message" rows={compact ? 3 : 5} placeholder={startup ? "Tell us about the business idea, who it serves and what you hope to build first." : "What are you looking to build or improve?"} minLength={20} maxLength={5000} required/></label>
+    <label>{startup ? "Describe Your Idea" : "Project description"} <span>*</span><textarea name="message" rows={compact ? 3 : 5} placeholder={startup ? "Tell us about the business idea, who it serves and what you hope to build first." : "What are you looking to build or improve?"} minLength={20} maxLength={5000} aria-describedby={messageHelpId} required/><small id={messageHelpId}>Please include at least 20 characters about your project.</small></label>
     <label className="form-consent"><input type="checkbox" name="consent" value="yes" required/><span>I agree to the <Link href="/privacy">Privacy Policy</Link> and consent to being contacted about this enquiry. *</span></label>
     <div className="honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabIndex={-1} autoComplete="off"/></label><label>Leave this box unchecked<input type="checkbox" name="botcheck" tabIndex={-1}/></label></div>
     {useWeb3Forms && <CaptchaField compact={compact} onVerify={setCaptchaToken} resetRef={captchaResetRef}/>}
-    <button type="submit" className="button button-primary" disabled={status === "submitting"}>{status === "submitting" ? "Sending enquiry…" : startup ? "Let's Discuss My Idea" : "Send Enquiry"}</button>
+    <button type="submit" className="button button-primary" disabled={status === "submitting"} aria-busy={status === "submitting"}>{status === "submitting" ? "Sending enquiry…" : startup ? "Let's Discuss My Idea" : "Send Enquiry"}</button>
     {status === "success" && <p className="form-feedback form-feedback-success" role="status">Thank you. The form service accepted your enquiry. We&apos;ll use the details you provided to respond.</p>}
     {status === "error" && <div className="form-feedback form-feedback-error" role="alert"><p>{error}</p>{recovery && <div className="form-recovery"><a href={recovery.whatsapp} target="_blank" rel="noopener noreferrer">Send these details on WhatsApp</a><a href={recovery.email}>Open them in your email app</a></div>}</div>}
     <p className="form-note">We use your details to respond to this enquiry. Read our <Link href="/privacy">Privacy Policy</Link>. You can also reach us directly by <a href={`mailto:${contact.email}`}>email</a> or <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>

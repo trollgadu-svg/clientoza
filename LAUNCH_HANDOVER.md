@@ -1,5 +1,11 @@
 # Clientoza Digital launch handover
 
+## Update: 14 December 2026
+
+The live domain now resolves and redirects to https://www.clientoza.in/. All 178 sitemap pages return HTTP 200. The deployed canonical/sitemap host still points to the apex; local configuration now uses www and needs redeployment. Set NEXT_PUBLIC_SITE_URL=https://www.clientoza.in in Vercel if the variable is configured. See SEO_AUDIT.md for the complete live recheck.
+
+FormSubmit requests timed out in direct and browser tests; successful inbox delivery remains unverified. The owner reports that the activation link does not open. Local changes add a 20-second timeout and recovery messages without clearing entered details. Complete provider activation or supply a Web3Forms key, then verify an actual received email. Earlier dated delivery notes below are historical.
+
 Prepared 7 December 2026. The website is locally built and QA checked. The owner has chosen to deploy later, so the public domain, live email delivery, analytics and search accounts remain unverified.
 
 ## Current status

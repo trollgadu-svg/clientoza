@@ -1,5 +1,51 @@
 # Clientoza Digital SEO audit
 
+## Live deployment review: 14 December 2026
+
+**The domain is connected.** Public DNS now resolves the apex and www hosts. HTTPS works, and Vercel permanently redirects the apex to https://www.clientoza.in/. This supersedes the 12 December DNS finding below.
+
+### Main finding and correction
+
+All **178 live sitemap pages return HTTP 200**, but every page declares the non-www URL as canonical while the actual final URL uses www. The sitemap and social URLs also use the redirecting host. The shared default site URL and environment example now use **https://www.clientoza.in**, aligning canonical tags, structured data, social URLs, robots and sitemap output with the existing Vercel redirect. These are local changes and require deployment. If Vercel has NEXT_PUBLIC_SITE_URL set, change it to https://www.clientoza.in before rebuilding.
+
+Google recommends consistent preferred URLs across redirects, canonical tags and sitemap entries. This correction removes conflicting host signals; it does not guarantee a particular rank. [Google canonical URL guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
+
+### Live checks
+
+| Check | Result on 14 December |
+| --- | --- |
+| DNS and HTTPS | Both hosts resolve; HTTPS is reachable. |
+| Host and protocol redirects | HTTP to HTTPS and apex to www return 308. |
+| Sitemap pages | 178 of 178 return HTTP 200 after redirects. |
+| Titles/descriptions | Present and unique across the 178 pages. |
+| H1/indexability | One H1 per sitemap page; no unexpected noindex found. |
+| Canonical/social URLs | Host mismatch on 178 pages; corrected in local configuration. |
+| Structured data | JSON-LD parses on the live pages. |
+| Referenced assets | All 43 distinct checked live assets return HTTP 200. |
+| Missing page | A nonexistent URL returns HTTP 404 with noindex. |
+| Thank-you page | Returns 200 with noindex, nofollow; absent from sitemap. |
+| Robots | Allows crawling; sitemap reference will use www after redeployment. |
+| Local rebuilt export | 182 HTML files, 178 sitemap URLs, 15,766 internal links and 44 assets pass the export checker. |
+| Build and types | Production build and TypeScript checks pass. |
+
+The live checks used direct HTTPS requests to every sitemap URL, checked page metadata and JSON-LD, and fetched referenced assets. Search Console index coverage, Google positions, keyword volumes and field Core Web Vitals were not available. A reachable page is not proof of Google indexing. The earlier content review still applies: improve genuine evidence on the priority service pages and review the 100 repetitive subservice pages before expanding the sitemap.
+
+### Enquiry delivery
+
+The production form validates correctly in Chrome, but the hosted FormSubmit POST did not respond within the diagnostic window. Direct tests timed out after 20 and 30 seconds, while the browser remained on Sending enquiry. Browser preflight requests returned HTTP 200 with appropriate CORS headers. Therefore a preflight rejection was not observed. On 12 December, the provider had explicitly reported that mailbox activation was required; the owner now reports that the activation link does not open. Current activation and inbox delivery remain unverified.
+
+The local form now aborts after 20 seconds, distinguishes activation/rate-limit/network/provider errors, preserves inputs, and offers the entered details via WhatsApp or email. It records the actual page origin for local and live tests, and explains the 20-character message minimum. No automatic resubmission is performed because a timed-out request may still have been processed. Six automated provider-response tests pass. Browser checks passed for Contact, Startups, homepage and Vizag forms at 390px: validation, activation errors, HTML outages, success/reset, duplicate prevention and network recovery. A stalled request also aborted after 20 seconds, re-enabled the submit button and preserved the message. These fixes prevent an indefinite Sending state; they do not repair an unavailable external provider or activate a mailbox.
+
+### Next actions
+
+1. Deploy the local form and host corrections; use NEXT_PUBLIC_SITE_URL=https://www.clientoza.in if that variable exists in Vercel.
+2. Complete FormSubmit activation and confirm a real inbox delivery, or configure the existing Web3Forms integration with a public key created for the business inbox.
+3. Verify Search Console and submit https://www.clientoza.in/sitemap.xml. Inspect the homepage, Vizag page, startups page and main service pages after deployment.
+
+## Previous review: 12 December 2026
+
+The following is the historical pre-deployment review. Its DNS and deployment status have been superseded by the live check above.
+
 **Final review:** 12 December 2026
 
 **Market:** Visakhapatnam (Vizag), with services across India
